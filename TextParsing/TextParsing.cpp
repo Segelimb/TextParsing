@@ -1,20 +1,44 @@
-﻿// TextParsing.cpp : Этот файл содержит функцию "main". Здесь начинается и заканчивается выполнение программы.
-//
-
+﻿
+#include <algorithm> // эта библиотека нужна для функции transform
+#include <string> 
+#include <vector>
 #include <iostream>
+using namespace std;
 
-int main()
+bool IsLetter(string l)
 {
-    std::cout << "Hello World!\n";
+	if ((l >= "A" && l <= "Z") || (l >= "a" && l <= "z")
+		|| (l >= "А" && l <= "Я")
+		|| (l >= "а" && l <= "я")
+		|| (l == "ё")
+		|| (l == "Ё")
+		|| (l == "\'"))
+		return true;
+	return false;
 }
 
-// Запуск программы: CTRL+F5 или меню "Отладка" > "Запуск без отладки"
-// Отладка программы: F5 или меню "Отладка" > "Запустить отладку"
+vector<vector<string>> SentencesParser(string text)
+{
+	vector<vector<string>> result;
+	vector<string> temp;
+	string word;
+	for (size_t i = 0; i < text.length(); i++)
+	{
+		if (IsLetter) word = word + text[i];
+		else if (text[i] == ' ' || text[i] == '\t' || text[i] == '\n') temp.push_back(word);
+	}
+	return result;
+}
 
-// Советы по началу работы 
-//   1. В окне обозревателя решений можно добавлять файлы и управлять ими.
-//   2. В окне Team Explorer можно подключиться к системе управления версиями.
-//   3. В окне "Выходные данные" можно просматривать выходные данные сборки и другие сообщения.
-//   4. В окне "Список ошибок" можно просматривать ошибки.
-//   5. Последовательно выберите пункты меню "Проект" > "Добавить новый элемент", чтобы создать файлы кода, или "Проект" > "Добавить существующий элемент", чтобы добавить в проект существующие файлы кода.
-//   6. Чтобы снова открыть этот проект позже, выберите пункты меню "Файл" > "Открыть" > "Проект" и выберите SLN-файл.
+void main()
+{
+	setlocale(LC_ALL, "Russian");
+	string source = "Harry Potter and the Sorcerer's Stone For Jessica, who loves stories, For Anne, who loved them too; And for Di, who heard this one first.";
+	transform(source.begin(), source.end(), source.begin(), tolower);
+	SentencesParser(source);
+
+	// первый 2 параметра source.begin(), source.end() - итераторы на начало и конец строки - 
+	// укзывают диапазон преобразования - вся строка от первого и до последнего символа
+	// третий параметр source.begin() - указывает куда помещать результат - в ту же строку начиная с начала
+	// tolower - операция, прменяемая к каждому символу строки - в данном случае перевод в нижний регистр
+}
